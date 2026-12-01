@@ -1,59 +1,69 @@
-def add_session(sessions, movies, halls):
-    if len(movies) == 0:
-        print("Сначала добавь фильм")
+def add_session(s, m, h):
+    if not m:
+        print("Нет фильмов")
         return
 
-    if len(halls) == 0:
-        print("Сначала добавь кинозал")
+    if not h:
+        print("Нет залов")
         return
 
-    print("Список фильмов:")
+    for x in m:
+        print(f"{x['id']} | {x['title']}")
 
-    for movie in movies:
-        print(movie["id"], movie["name"])
-
-    movie_id = int(input("Введи ID фильма: "))
-
-    movie_found = False
-
-    for movie in movies:
-        if movie["id"] == movie_id:
-            movie_found = True
-
-    if movie_found == False:
-        print("Такого фильма нет")
+    try:
+        mi = int(input("ID фильма: "))
+    except ValueError:
+        print("Нужно число")
         return
 
-    print("Список кинозалов:")
-
-    for hall in halls:
-        print(hall["id"], hall["name"])
-
-    hall_id = int(input("Введи ID кинозала: "))
-
-    hall_found = False
-
-    for hall in halls:
-        if hall["id"] == hall_id:
-            hall_found = True
-
-    if hall_found == False:
-        print("Такого кинозала нет")
+    movie = next((x for x in m if x["id"] == mi), None)
+    if not movie:
+        print("Нет фильма")
         return
 
-    date = input("Введи дату: ")
-    time = input("Введи время: ")
+    for x in h:
+        print(f"{x['id']} | {x['name']}")
 
-    session_id = len(sessions) + 1
+    try:
+        hi = int(input("ID зала: "))
+    except ValueError:
+        print("Нужно число")
+        return
 
-    session = {
-        "id": session_id,
-        "movie_id": movie_id,
-        "hall_id": hall_id,
+    hall = next((x for x in h if x["id"] == hi), None)
+    if not hall:
+        print("Нет зала")
+        return
+
+    date = input("Дата (ДД.ММ.ГГГГ): ").strip()
+    time = input("Время (ЧЧ:ММ): ").strip()
+
+    if not date or not time:
+        print("Пусто")
+        return
+
+    i = max([x["id"] for x in s], default=0) + 1
+
+    s.append({
+        "id": i,
+        "movie_id": mi,
+        "hall_id": hi,
         "date": date,
         "time": time
-    }
+    })
+    print(f"Ок (ID: {i})")
 
-    sessions.append(session)
 
-    print("сеанс добавлен")
+def show_sessions(s, m, h):
+    if not s:
+        print("Нет сеансов")
+        return
+
+    for x in s:
+        movie = next((y for y in m if y["id"] == x["movie_id"]), None)
+        hall = next((y for y in h if y["id"] == x["hall_id"]), None)
+
+        mn = movie["title"] if movie else "Неизвестно"
+        hn = hall["name"] if hall else "Неизвестно"
+
+        print(f"{x['id']} | {mn} | {hn} | {x['date']} {x['time']}")
