@@ -44,7 +44,13 @@ def add_booking(b, s, h):
             return
 
     i = max([x["id"] for x in b], default=0) + 1
-    b.append({"id": i, "session_id": si, "customer_name": n, "row": r, "seat": c})
+    b.append({
+        "id": i,
+        "session_id": si,
+        "customer_name": n,
+        "row": r,
+        "seat": c
+    })
     print(f"Ок (ID: {i})")
 
 
@@ -52,6 +58,7 @@ def show_bookings(b, s):
     if not b:
         print("Нет броней")
         return
+
     for x in b:
         se = next((y for y in s if y["id"] == x["session_id"]), None)
         dt = f"{se['date']} {se['time']}" if se else f"сеанс {x['session_id']}"
@@ -62,6 +69,7 @@ def cancel_booking(b):
     if not b:
         print("Нет броней")
         return
+
     try:
         i = int(input("ID: "))
     except ValueError:
@@ -73,4 +81,5 @@ def cancel_booking(b):
             b.remove(x)
             print("Отменено")
             return
+
     print("Не найдено")
