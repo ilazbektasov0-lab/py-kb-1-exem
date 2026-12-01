@@ -15,7 +15,12 @@ def add_hall(h):
         return
 
     i = max([x["id"] for x in h], default=0) + 1
-    h.append({"id": i, "name": n, "rows": r, "seats_per_row": s})
+    h.append({
+        "id": i,
+        "name": n,
+        "rows": r,
+        "seats_per_row": s
+    })
     print(f"Ок (ID: {i})")
 
 
@@ -23,6 +28,7 @@ def show_halls(h):
     if not h:
         print("Нет залов")
         return
+
     for x in h:
         c = x["rows"] * x["seats_per_row"]
         print(f"{x['id']} | {x['name']} | {x['rows']}x{x['seats_per_row']} ({c})")
